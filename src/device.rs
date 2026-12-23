@@ -143,7 +143,7 @@ fn win_get_input_report(path: &std::ffi::CStr, buf: &mut [u8]) -> Option<usize> 
         buf[0] = 0;
         let ok = HidD_GetInputReport(h, buf.as_mut_ptr() as _, buf.len() as u32);
         let _ = CloseHandle(h);
-        ok.then_some(buf.len())
+        (ok != 0).then_some(buf.len())
     }
 }
 
